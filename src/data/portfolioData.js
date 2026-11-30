@@ -11,7 +11,7 @@ export const PROFILE = {
   whatsappUrl: 'https://wa.me/56935621667',
   linkedin: 'https://www.linkedin.com/in/pablo-millones/',
   github: 'https://github.com/Pablo-Millones',
-  cvUrl: '/CV-Pablo-Millones.pdf',
+  cvUrl: './CV-Pablo-Millones.pdf',
   stats: [
     { label: 'Proyectos en Producción', value: '6+' },
     { label: 'Enfoque Principal', value: 'IA & Automatización' },
