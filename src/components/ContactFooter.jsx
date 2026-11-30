@@ -103,7 +103,7 @@ export default function ContactFooter({ darkMode }) {
 
         <div className="mt-8 flex flex-col items-center justify-between gap-2 text-center font-mono text-xs text-zinc-500 sm:flex-row">
           <span>© 2026 {PROFILE.name} · San Felipe, Chile</span>
-          <span>Construido con React, Tailwind CSS & Vibe Coding</span>
+          <span>Construido con React, Tailwind CSS & Arquitectura Modular</span>
         </div>
       </div>
     </footer>

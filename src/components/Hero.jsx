@@ -5,7 +5,7 @@ import { PROFILE } from '../data/portfolioData';
 
 const SIGNAL_MODES = [
   { id: 'auto', label: 'AUTOMATION', metric: 'Python · Scraping · DOCX/PDF', activeBars: [45, 80, 60, 95, 70, 85, 50, 90] },
-  { id: 'ai', label: 'AI / VIBE CODING', metric: 'NVIDIA NIM · DALL·E · LLMs', activeBars: [75, 55, 90, 65, 95, 60, 80, 70] },
+  { id: 'ai', label: 'AI ENGINEERING', metric: 'NVIDIA NIM · DALL·E · LLMs', activeBars: [75, 55, 90, 65, 95, 60, 80, 70] },
   { id: 'dsp', label: 'AUDIO & HARDWARE', metric: 'C++ VST/DSP · MIDI · MCU', activeBars: [60, 95, 40, 85, 55, 90, 75, 65] },
 ];
 

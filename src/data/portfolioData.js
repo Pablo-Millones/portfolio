@@ -27,7 +27,7 @@ export const PILLARS = [
     title: 'Automatización & Flujos con IA',
     description:
       'Diseño pipelines que conectan APIs, scraping web, modelos LLM y generación documental (DOCX/PDF) para transformar horas de trabajo manual en ejecuciones de segundos.',
-    highlights: ['AI-Assisted Dev (Vibe Coding)', 'Pipelines DOCX / PDF', 'Integración NVIDIA NIM & LLMs'],
+    highlights: ['AI-Augmented Engineering', 'Pipelines DOCX / PDF', 'Integración NVIDIA NIM & LLMs'],
   },
   {
     id: 'fullstack',
@@ -171,7 +171,7 @@ export const TECH_STACK = [
     group: 'IA & Automatización',
     accent: 'amber',
     items: [
-      'Vibe Coding / Prompt Engineering',
+      'Orquestación de LLMs & Prompt Engineering',
       'NVIDIA NIM & LLMs',
       'DALL·E API',
       'Python',

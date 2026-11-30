@@ -30,10 +30,11 @@ export default function AboutPillars({ darkMode }) {
           >
             Soy Analista de Sistemas y Desarrollador Full Stack con enfoque en{' '}
             <strong className={darkMode ? 'text-zinc-200' : 'text-zinc-900'}>
-              AI-Assisted Development (Vibe Coding)
+              AI-Augmented Software Engineering
             </strong>
-            . Me obsesiona detectar cuellos de botella operativos y construir herramientas
-            mantenibles que resuelvan problemas reales — desde licitaciones y ERP hasta
+            . Utilizo herramientas de IA como multiplicador de productividad manteniendo
+            control riguroso sobre la arquitectura, la seguridad, las pruebas y la
+            mantenibilidad — resolviendo problemas reales desde licitaciones y ERP hasta
             instrumentos virtuales VST y electrónica aplicada.
           </p>
         </div>
