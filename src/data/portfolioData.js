@@ -107,8 +107,8 @@ export const PROJECTS = [
     solution:
       'Frontend ágil en Tailwind CSS conectado a una API serverless en Python desplegada en Vercel, integrando modelos de NVIDIA NIM para atención conversacional.',
     stack: ['Tailwind CSS', 'Python Serverless', 'NVIDIA NIM', 'Vercel', 'WhatsApp / Email'],
-    repoUrl: 'https://github.com/Pablo-Millones',
-    demoUrl: null,
+    repoUrl: 'https://github.com/Pablo-Millones/Santerra-Buffet-site',
+    demoUrl: 'https://santerra-demo.vercel.app',
   },
   {
     id: 'seems-irreal',
@@ -161,7 +161,7 @@ export const PROJECTS = [
     solution:
       'Arquitectura modular 100% del lado del cliente en JavaScript vanilla, HTML5 y CSS3 enfocada en privacidad inmediata y cero persistencia remota.',
     stack: ['JavaScript', 'HTML5', 'CSS3', 'Client-Side Security'],
-    repoUrl: 'https://github.com/Pablo-Millones',
+    repoUrl: 'https://github.com/Pablo-Millones/Cipher-Ninja',
     demoUrl: null,
   },
   {
@@ -179,7 +179,7 @@ export const PROJECTS = [
     solution:
       'Implementación nativa en Kotlin con Android SDK optimizada para ejecución eficiente en segundo plano y filtrado por reglas.',
     stack: ['Kotlin', 'Android SDK', 'Detección de Patrones'],
-    repoUrl: 'https://github.com/Pablo-Millones',
+    repoUrl: 'https://github.com/Pablo-Millones/AntiSpam-600-80',
     demoUrl: null,
   },
 ];
