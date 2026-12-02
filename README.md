@@ -1,16 +1,84 @@
-# React + Vite
+# Pablo Millones — Portafolio Profesional
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Portafolio web interactivo diseñado para centralizar proyectos, experiencia profesional, competencias técnicas y canales de contacto de **Pablo Millones** (*Analista de Automatización y Procesos · AI-Augmented Full Stack Developer*).
 
-Currently, two official plugins are available:
+## Enlaces
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Sitio (GitHub Pages):** https://pablo-millones.github.io/portfolio/
+- **Repositorio:** https://github.com/Pablo-Millones/portfolio
+- **LinkedIn:** https://www.linkedin.com/in/pablo-millones/
+- **GitHub:** https://github.com/Pablo-Millones
+- **Correo:** `pabloxmillones@gmail.com`
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Características principales
 
-## Expanding the Oxlint configuration
+- **Hero interactivo (`STUDIO_SIGNAL // PATCH_01`)**: selector de modos (`AUTOMATION`, `AI ENGINEERING`, `AUDIO & HARDWARE`), copiado rápido de correo en un clic y acceso directo a redes y CV en PDF.
+- **Pilares profesionales**: Automatización & Flujos con IA, Arquitectura Web Full Stack & Datos, y Audio DSP / I+D / Hardware Maker.
+- **Hub de Proyectos filtrable**: filtros por categoría (`Todos`, `Automatización & IA`, `Full Stack & ERP`, `Audio & Hardware`, `Seguridad & Mobile`) y modal de detalle técnico con Desafío, Arquitectura/Solución y Stack.
+- **Stack Tecnológico y Trayectoria**: experiencia en PROVEPRO, desarrollo Freelance, formación en AIEP y competencias técnicas agrupadas.
+- **Tema Claro / Oscuro** y diseño responsivo (`375px` a `1440px+`).
+- **Descarga directa de CV**: disponible en `public/CV-Pablo-Millones.pdf`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Proyectos incluidos
+
+| Proyecto | Categoría | Stack principal |
+|---|---|---|
+| **Auto Tender** | Automatización & IA | Python, APIs REST, Web Scraping, DOCX/PDF, Excel VBA |
+| **Blue-Cat ERP / POS** | Full Stack & ERP | PHP, MySQL, JavaScript, GitHub CI |
+| **Santerra Buffet** | Automatización & IA | Tailwind CSS, Python Serverless, NVIDIA NIM, Vercel |
+| **Suite Audio, IA & Hardware** | Audio & Hardware | C++ (VST/DSP), Python, DALL·E API, Microcontroladores, MIDI |
+| **Cipher Ninja** | Seguridad & Mobile | JavaScript, HTML5, CSS3 (Client-Side) |
+| **Antispam Móvil** | Seguridad & Mobile | Kotlin, Android SDK |
+
+---
+
+## Stack del portafolio
+
+- **React** + **Vite**
+- **Tailwind CSS v4** (`@tailwindcss/vite`)
+- **Lucide React** + íconos SVG personalizados
+
+## Estructura del proyecto
+
+```text
+portfolio/
+├── public/
+│   ├── CV-Pablo-Millones.pdf
+│   └── favicon.svg
+├── src/
+│   ├── components/
+│   │   ├── AboutPillars.jsx
+│   │   ├── BrandIcons.jsx
+│   │   ├── ContactFooter.jsx
+│   │   ├── Hero.jsx
+│   │   ├── Navbar.jsx
+│   │   ├── ProjectsHub.jsx
+│   │   ├── TechStack.jsx
+│   │   └── Timeline.jsx
+│   ├── data/
+│   │   └── portfolioData.js
+│   ├── App.jsx
+│   └── index.css
+├── index.html
+└── vite.config.js
+```
+
+## Desarrollo local
+
+```bash
+# Instalar dependencias
+npm install
+
+# Iniciar servidor de desarrollo
+npm run dev
+
+# Compilar para producción
+npm run build
+```
+
+## Personalización y despliegue
+
+- Para actualizar proyectos, enlaces (`repoUrl`, `demoUrl`), experiencia o tecnologías, edita [`src/data/portfolioData.js`](src/data/portfolioData.js).
+- Configurado con `base: './'` en [`vite.config.js`](vite.config.js) para funcionar tanto en **Vercel** como en **GitHub Pages** (rama `gh-pages`).
