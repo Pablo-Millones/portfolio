@@ -1,7 +1,10 @@
+import { motion } from 'motion/react';
 import { Sparkles, Code2, Wrench } from 'lucide-react';
 import { TECH_STACK } from '../data/portfolioData';
 
 const GROUP_ICONS = [Sparkles, Code2, Wrench];
+const EASE_OUT = [0.23, 1, 0.32, 1];
+const GROUP_DELAYS = [0, 0.06, 0.11];
 
 const ACCENT_STYLES = {
   amber: 'border-amber-500/30 bg-amber-500/10 text-amber-500',
@@ -18,7 +21,13 @@ export default function TechStack({ darkMode }) {
       }`}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="max-w-2xl">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.48, ease: EASE_OUT }}
+          className="max-w-2xl"
+        >
           <span className="font-mono text-xs font-semibold uppercase tracking-widest text-amber-500">
             // 03. Stack Tecnológico
           </span>
@@ -33,7 +42,7 @@ export default function TechStack({ darkMode }) {
             Combinación orientada a resultados: automatización con IA, desarrollo web
             fullstack y prototipado de audio/hardware.
           </p>
-        </div>
+        </motion.div>
 
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {TECH_STACK.map((group, idx) => {
@@ -41,8 +50,16 @@ export default function TechStack({ darkMode }) {
             const badgeStyle = ACCENT_STYLES[group.accent] || ACCENT_STYLES.amber;
 
             return (
-              <div
+              <motion.div
                 key={group.group}
+                initial={{ opacity: 0, y: 18, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.45,
+                  delay: GROUP_DELAYS[idx] ?? 0.12,
+                  ease: EASE_OUT,
+                }}
                 className={`rounded-xl border p-6 ${
                   darkMode
                     ? 'border-zinc-800 bg-zinc-900/50'
@@ -62,7 +79,7 @@ export default function TechStack({ darkMode }) {
                   {group.items.map((item) => (
                     <span
                       key={item}
-                      className={`rounded-md border px-2.5 py-1.5 font-mono text-xs transition-colors ${
+                      className={`rounded-md border px-2.5 py-1.5 font-mono text-xs transition-colors duration-150 ${
                         darkMode
                           ? 'border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-zinc-700'
                           : 'border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-300'
@@ -72,7 +89,7 @@ export default function TechStack({ darkMode }) {
                     </span>
                   ))}
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

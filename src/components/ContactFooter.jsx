@@ -1,12 +1,19 @@
+import { motion } from 'motion/react';
 import { Mail, MessageSquare, FileDown } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
 import { PROFILE } from '../data/portfolioData';
+
+const EASE_OUT = [0.23, 1, 0.32, 1];
 
 export default function ContactFooter({ darkMode }) {
   return (
     <footer id="contacto" className="py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div
+        <motion.div
+          initial={{ opacity: 0, y: 18, scale: 0.98 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: EASE_OUT }}
           className={`rounded-2xl border p-8 sm:p-10 ${
             darkMode
               ? 'border-zinc-800 bg-zinc-900/60'
@@ -34,7 +41,7 @@ export default function ContactFooter({ darkMode }) {
             <div className="flex flex-col gap-3 lg:col-span-5">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-amber-500 px-5 py-3 text-sm font-semibold text-zinc-950 transition-colors hover:bg-amber-400 cursor-pointer"
+                className="pressable inline-flex items-center justify-center gap-2 rounded-md bg-amber-500 px-5 py-3 text-sm font-semibold text-zinc-950 hover:bg-amber-400 cursor-pointer"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>Enviar correo ({PROFILE.email})</span>
@@ -44,7 +51,7 @@ export default function ContactFooter({ darkMode }) {
                 href={PROFILE.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center justify-center gap-2 rounded-md border px-5 py-3 text-sm font-semibold transition-colors cursor-pointer ${
+                className={`pressable inline-flex items-center justify-center gap-2 rounded-md border px-5 py-3 text-sm font-semibold cursor-pointer ${
                   darkMode
                     ? 'border-zinc-700 bg-zinc-950 text-zinc-200 hover:border-emerald-500/60 hover:text-emerald-400'
                     : 'border-zinc-300 bg-zinc-50 text-zinc-800 hover:border-emerald-600 hover:text-emerald-700'
@@ -59,7 +66,7 @@ export default function ContactFooter({ darkMode }) {
                   href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center justify-center gap-1.5 rounded-md border py-2.5 font-mono text-xs transition-colors cursor-pointer ${
+                  className={`pressable inline-flex items-center justify-center gap-1.5 rounded-md border py-2.5 font-mono text-xs cursor-pointer ${
                     darkMode
                       ? 'border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-zinc-700 hover:text-white'
                       : 'border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-400'
@@ -73,7 +80,7 @@ export default function ContactFooter({ darkMode }) {
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center justify-center gap-1.5 rounded-md border py-2.5 font-mono text-xs transition-colors cursor-pointer ${
+                  className={`pressable inline-flex items-center justify-center gap-1.5 rounded-md border py-2.5 font-mono text-xs cursor-pointer ${
                     darkMode
                       ? 'border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-zinc-700 hover:text-white'
                       : 'border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-400'
@@ -87,7 +94,7 @@ export default function ContactFooter({ darkMode }) {
                   href={PROFILE.cvUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center justify-center gap-1.5 rounded-md border py-2.5 font-mono text-xs transition-colors cursor-pointer ${
+                  className={`pressable inline-flex items-center justify-center gap-1.5 rounded-md border py-2.5 font-mono text-xs cursor-pointer ${
                     darkMode
                       ? 'border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-zinc-700 hover:text-white'
                       : 'border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-400'
@@ -99,7 +106,7 @@ export default function ContactFooter({ darkMode }) {
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-2 text-center font-mono text-xs text-zinc-500 sm:flex-row">
           <span>© 2026 {PROFILE.name} · San Felipe, Chile</span>

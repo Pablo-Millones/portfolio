@@ -1,3 +1,4 @@
+import { motion } from 'motion/react';
 import { Cpu, Workflow, Layers } from 'lucide-react';
 import { PILLARS } from '../data/portfolioData';
 
@@ -6,6 +7,9 @@ const ICONS = {
   fullstack: Layers,
   hardware: Cpu,
 };
+
+const EASE_OUT = [0.23, 1, 0.32, 1];
+const CARD_DELAYS = [0, 0.07, 0.12]; // Organic, decreasing delay
 
 export default function AboutPillars({ darkMode }) {
   return (
@@ -16,7 +20,13 @@ export default function AboutPillars({ darkMode }) {
       }`}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="max-w-2xl">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.48, ease: EASE_OUT }}
+          className="max-w-2xl"
+        >
           <span className="font-mono text-xs font-semibold uppercase tracking-widest text-amber-500">
             // 01. Quién soy y qué hago
           </span>
@@ -37,15 +47,23 @@ export default function AboutPillars({ darkMode }) {
             mantenibilidad — resolviendo problemas reales desde licitaciones y ERP hasta
             instrumentos virtuales VST y electrónica aplicada.
           </p>
-        </div>
+        </motion.div>
 
         <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {PILLARS.map((pillar) => {
+          {PILLARS.map((pillar, idx) => {
             const Icon = ICONS[pillar.id] || Workflow;
             return (
-              <article
+              <motion.article
                 key={pillar.id}
-                className={`group rounded-xl border p-6 transition-colors ${
+                initial={{ opacity: 0, y: 18, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.45,
+                  delay: CARD_DELAYS[idx] ?? 0.14,
+                  ease: EASE_OUT,
+                }}
+                className={`group rounded-xl border p-6 transition-colors duration-200 ${
                   darkMode
                     ? 'border-zinc-800 bg-zinc-900/50 hover:border-amber-500/40'
                     : 'border-zinc-200 bg-white hover:border-amber-500/60'
@@ -85,7 +103,7 @@ export default function AboutPillars({ darkMode }) {
                     </li>
                   ))}
                 </ul>
-              </article>
+              </motion.article>
             );
           })}
         </div>

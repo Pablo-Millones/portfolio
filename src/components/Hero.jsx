@@ -1,17 +1,32 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight, MapPin, Copy, Check, AudioWaveform } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
 import { PROFILE } from '../data/portfolioData';
 
+const EASE_OUT = [0.23, 1, 0.32, 1];
+
 const SIGNAL_MODES = [
-  { id: 'auto', label: 'AUTOMATION', metric: 'Python · Scraping · DOCX/PDF', activeBars: [45, 80, 60, 95, 70, 85, 50, 90] },
-  { id: 'ai', label: 'AI ENGINEERING', metric: 'NVIDIA NIM · DALL·E · LLMs', activeBars: [75, 55, 90, 65, 95, 60, 80, 70] },
-  { id: 'dsp', label: 'AUDIO & HARDWARE', metric: 'C++ VST/DSP · MIDI · MCU', activeBars: [60, 95, 40, 85, 55, 90, 75, 65] },
+  { id: 'auto', label: 'AUTOMATION', metric: 'Python · Scraping · DOCX/PDF', activeBars: [0.45, 0.8, 0.6, 0.95, 0.7, 0.85, 0.5, 0.9] },
+  { id: 'ai', label: 'AI ENGINEERING', metric: 'NVIDIA NIM · DALL·E · LLMs', activeBars: [0.75, 0.55, 0.9, 0.65, 0.95, 0.6, 0.8, 0.7] },
+  { id: 'dsp', label: 'AUDIO & HARDWARE', metric: 'C++ VST/DSP · MIDI · MCU', activeBars: [0.6, 0.95, 0.4, 0.85, 0.55, 0.9, 0.75, 0.65] },
 ];
 
 export default function Hero({ darkMode }) {
   const [copied, setCopied] = useState(false);
   const [activeSignal, setActiveSignal] = useState(SIGNAL_MODES[0]);
+  const sectionRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+
+  // Scroll-driven depth (GPU-composited transform & opacity only)
+  const studioCardY = useTransform(scrollYProgress, [0, 1], [0, 44]);
+  const studioCardScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, 22]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.25]);
 
   const handleCopyEmail = async () => {
     try {
@@ -26,50 +41,89 @@ export default function Hero({ darkMode }) {
   return (
     <section
       id="inicio"
+      ref={sectionRef}
       className={`relative overflow-hidden border-b ${
         darkMode
           ? 'border-zinc-800/80 studio-grid'
           : 'border-zinc-200 studio-grid-light'
       }`}
     >
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-12 lg:items-center">
-        {/* Left Column: Intro & CTAs */}
-        <div className="lg:col-span-7">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-400">
+      {/* Ambient radial spotlight */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 left-1/2 h-96 w-[46rem] -translate-x-1/2 rounded-full bg-amber-500/10 blur-3xl"
+      />
+
+      <motion.div
+        style={{ opacity: heroOpacity }}
+        className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-12 lg:items-center"
+      >
+        {/* Left Column: Choreographed entrance (Lead -> Support -> Decoration) */}
+        <motion.div style={{ y: textY }} className="lg:col-span-7">
+          {/* Decoration: fades in place */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.4, ease: EASE_OUT }}
+            className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-400"
+          >
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
             <span>{PROFILE.availability}</span>
-          </div>
+          </motion.div>
 
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+          {/* Lead: moves first, travels the most */}
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: EASE_OUT }}
+            className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
+          >
             {PROFILE.name}
-          </h1>
+          </motion.h1>
 
-          <p className="mt-3 font-mono text-sm font-medium text-amber-500 sm:text-base">
+          {/* Support: overlaps lead */}
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.48, delay: 0.07, ease: EASE_OUT }}
+            className="mt-3 font-mono text-sm font-medium text-amber-500 sm:text-base"
+          >
             {PROFILE.role}
-          </p>
+          </motion.p>
 
-          <p
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.48, delay: 0.12, ease: EASE_OUT }}
             className={`mt-5 max-w-2xl text-base leading-relaxed sm:text-lg ${
               darkMode ? 'text-zinc-300' : 'text-zinc-600'
             }`}
           >
             {PROFILE.tagline}
-          </p>
+          </motion.p>
 
-          <div
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.4, delay: 0.16, ease: EASE_OUT }}
             className={`mt-4 flex items-center gap-2 text-xs font-mono ${
               darkMode ? 'text-zinc-400' : 'text-zinc-500'
             }`}
           >
             <MapPin className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
             <span>{PROFILE.location}</span>
-          </div>
+          </motion.div>
 
           {/* Primary Actions */}
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.42, delay: 0.18, ease: EASE_OUT }}
+            className="mt-8 flex flex-wrap items-center gap-3"
+          >
             <a
               href="#proyectos"
-              className="inline-flex items-center gap-2 rounded-md bg-amber-500 px-5 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-amber-400 cursor-pointer"
+              className="pressable inline-flex items-center gap-2 rounded-md bg-amber-500 px-5 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-amber-400 cursor-pointer"
             >
               <span>Explorar Proyectos</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -78,7 +132,7 @@ export default function Hero({ darkMode }) {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className={`inline-flex items-center gap-2 rounded-md border px-4 py-2.5 font-mono text-xs font-medium transition-colors cursor-pointer ${
+              className={`pressable inline-flex items-center gap-2 rounded-md border px-4 py-2.5 font-mono text-xs font-medium cursor-pointer ${
                 darkMode
                   ? 'border-zinc-700 bg-zinc-900 text-zinc-200 hover:border-amber-500/50 hover:text-amber-400'
                   : 'border-zinc-300 bg-white text-zinc-800 hover:border-amber-500 hover:text-amber-600'
@@ -102,7 +156,7 @@ export default function Hero({ darkMode }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub de Pablo Millones"
-              className={`inline-flex h-10 w-10 items-center justify-center rounded-md border transition-colors cursor-pointer ${
+              className={`pressable inline-flex h-10 w-10 items-center justify-center rounded-md border cursor-pointer ${
                 darkMode
                   ? 'border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-700 hover:text-white'
                   : 'border-zinc-300 bg-white text-zinc-700 hover:border-zinc-400 hover:text-zinc-950'
@@ -116,7 +170,7 @@ export default function Hero({ darkMode }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn de Pablo Millones"
-              className={`inline-flex h-10 w-10 items-center justify-center rounded-md border transition-colors cursor-pointer ${
+              className={`pressable inline-flex h-10 w-10 items-center justify-center rounded-md border cursor-pointer ${
                 darkMode
                   ? 'border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-700 hover:text-white'
                   : 'border-zinc-300 bg-white text-zinc-700 hover:border-zinc-400 hover:text-zinc-950'
@@ -124,11 +178,17 @@ export default function Hero({ darkMode }) {
             >
               <LinkedinIcon className="h-4 w-4" />
             </a>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
-        {/* Right Column: Interactive Studio / Hardware-Synth Module */}
-        <div className="lg:col-span-5">
+        {/* Right Column: Scroll-driven Studio / Hardware-Synth Module */}
+        <motion.div
+          style={{ y: studioCardY, scale: studioCardScale }}
+          initial={{ opacity: 0, y: 18, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.55, delay: 0.14, ease: EASE_OUT }}
+          className="lg:col-span-5"
+        >
           <div
             className={`rounded-xl border p-5 shadow-2xl ${
               darkMode
@@ -155,7 +215,7 @@ export default function Hero({ darkMode }) {
                     key={mode.id}
                     type="button"
                     onClick={() => setActiveSignal(mode)}
-                    className={`rounded-md border px-2.5 py-2 text-left font-mono text-[11px] font-semibold transition-all cursor-pointer ${
+                    className={`pressable rounded-md border px-2.5 py-2 text-left font-mono text-[11px] font-semibold cursor-pointer ${
                       isActive
                         ? 'border-amber-500 bg-amber-500/15 text-amber-400'
                         : darkMode
@@ -169,21 +229,25 @@ export default function Hero({ darkMode }) {
               })}
             </div>
 
-            {/* Signal Bars Visualizer */}
+            {/* GPU-composited Signal Bars (scaleY instead of height) */}
             <div
               className={`mt-4 flex h-24 items-end justify-between gap-2 rounded-lg border p-3 ${
                 darkMode ? 'border-zinc-800 bg-zinc-950' : 'border-zinc-200 bg-zinc-100'
               }`}
               aria-hidden="true"
             >
-              {activeSignal.activeBars.map((height, idx) => (
-                <div
-                  key={idx}
-                  className="flex h-full flex-1 items-end"
-                >
-                  <div
-                    style={{ height: `${height}%` }}
-                    className={`w-full rounded-sm transition-all duration-300 ${
+              {activeSignal.activeBars.map((scaleVal, idx) => (
+                <div key={idx} className="flex h-full flex-1 items-end">
+                  <motion.div
+                    initial={false}
+                    animate={{ scaleY: scaleVal }}
+                    transition={{
+                      duration: 0.35,
+                      delay: idx * 0.025,
+                      ease: EASE_OUT,
+                    }}
+                    style={{ originY: 1 }}
+                    className={`h-full w-full rounded-sm ${
                       idx % 3 === 0
                         ? 'bg-amber-500'
                         : idx % 2 === 0
@@ -221,8 +285,8 @@ export default function Hero({ darkMode }) {
               ))}
             </div>
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

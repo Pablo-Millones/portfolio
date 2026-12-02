@@ -111,6 +111,24 @@ export const PROJECTS = [
     demoUrl: null,
   },
   {
+    id: 'seems-irreal',
+    title: 'Seems Irreal',
+    subtitle: 'Experiencia Audiovisual & Galería Conceptual',
+    category: 'Audio & Hardware',
+    year: '2025 – Act.',
+    status: 'Live en Vercel',
+    featured: true,
+    summary:
+      'Experiencia web inmersiva construida alrededor de una obra sonora original, integrando partículas 3D en Three.js reactivas a los graves, visualizador radial Web Audio API y shaders CRT/VHS.',
+    problem:
+      'Un reproductor convencional no transmite la atmósfera de una obra musical ni conecta el arte conceptual con el sonido en tiempo real.',
+    solution:
+      'Escenario WebGL con Three.js y VFX-JS acoplado a un analizador de frecuencias Web Audio API y una galería contemplativa en Lightbox.',
+    stack: ['Three.js', 'Web Audio API', 'VFX-JS (GLSL)', 'JavaScript', 'Vercel'],
+    repoUrl: 'https://github.com/Pablo-Millones/Web',
+    demoUrl: 'https://seemsirreal.vercel.app/',
+  },
+  {
     id: 'suite-audio-hardware',
     title: 'Suite Audio, IA & Hardware',
     subtitle: 'Drum Machine VST, Audio-to-MIDI & Microcontroladores',

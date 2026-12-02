@@ -1,5 +1,8 @@
+import { motion } from 'motion/react';
 import { Briefcase, GraduationCap } from 'lucide-react';
 import { TIMELINE } from '../data/portfolioData';
+
+const EASE_OUT = [0.23, 1, 0.32, 1];
 
 export default function Timeline({ darkMode }) {
   return (
@@ -10,24 +13,38 @@ export default function Timeline({ darkMode }) {
       }`}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="max-w-2xl">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.48, ease: EASE_OUT }}
+          className="max-w-2xl"
+        >
           <span className="font-mono text-xs font-semibold uppercase tracking-widest text-amber-500">
             // 04. Experiencia & Formación
           </span>
           <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
             Trayectoria profesional
           </h2>
-        </div>
+        </motion.div>
 
         <div className="mt-10 space-y-6">
-          {TIMELINE.map((item) => {
+          {TIMELINE.map((item, idx) => {
             const isEdu = item.type === 'Formación';
             const Icon = isEdu ? GraduationCap : Briefcase;
 
             return (
-              <div
+              <motion.div
                 key={`${item.period}-${item.org}`}
-                className={`rounded-xl border p-6 transition-colors ${
+                initial={{ opacity: 0, y: 18, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.45,
+                  delay: idx * 0.06,
+                  ease: EASE_OUT,
+                }}
+                className={`rounded-xl border p-6 transition-colors duration-200 ${
                   darkMode
                     ? 'border-zinc-800 bg-zinc-900/40 hover:border-zinc-700'
                     : 'border-zinc-200 bg-white hover:border-zinc-300'
@@ -78,7 +95,7 @@ export default function Timeline({ darkMode }) {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </motion.div>
             );
           })}
         </div>

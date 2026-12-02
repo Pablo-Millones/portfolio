@@ -6,6 +6,12 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
@@ -22,17 +28,28 @@
 }
 
 .studio-grid {
-  background-size: 40px 40px;
+  background-size: 44px 44px;
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
 }
 
 .studio-grid-light {
-  background-size: 40px 40px;
+  background-size: 44px 44px;
   background-image:
     linear-gradient(to right, rgba(9, 9, 11, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(9, 9, 11, 0.04) 1px, transparent 1px);
+}
+
+/* Tactile press feedback (Emil Kowalski design-eng) */
+.pressable {
+  transition-property: transform, border-color, background-color, color, opacity;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.pressable:active {
+  transform: scale(0.97);
 }
 
 @media (prefers-reduced-motion: reduce) {
