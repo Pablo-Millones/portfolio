@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ExternalLink, X, ArrowUpRight, FolderGit2 } from 'lucide-react';
 import { GithubIcon } from './BrandIcons';
+import TiltCard from './TiltCard';
 import { PROJECTS, PROJECT_CATEGORIES } from '../data/portfolioData';
 
 const EASE_OUT = [0.23, 1, 0.32, 1];
@@ -85,7 +86,7 @@ export default function ProjectsHub({ darkMode }) {
         <motion.div layout className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, idx) => (
-              <motion.article
+              <motion.div
                 key={project.id}
                 layout
                 initial={{ opacity: 0, y: 14, scale: 0.96 }}
@@ -96,76 +97,81 @@ export default function ProjectsHub({ darkMode }) {
                   delay: Math.min(idx * 0.04, 0.16),
                   ease: EASE_OUT,
                 }}
-                onClick={() => setActiveProject(project)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setActiveProject(project);
-                  }
-                }}
-                tabIndex={0}
-                role="button"
-                className={`pressable group flex flex-col justify-between rounded-xl border p-6 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-500 ${
-                  darkMode
-                    ? 'border-zinc-800 bg-zinc-900/60 hover:border-amber-500/50 hover:bg-zinc-900'
-                    : 'border-zinc-200 bg-white hover:border-amber-500 hover:shadow-md'
-                }`}
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-amber-500">
-                      <FolderGit2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      {project.category}
-                    </span>
-                    <span
-                      className={`rounded px-2 py-0.5 font-mono text-[10px] ${
-                        darkMode
-                          ? 'bg-zinc-800 text-zinc-300'
-                          : 'bg-zinc-100 text-zinc-700'
-                      }`}
-                    >
-                      {project.year}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-4 flex items-center justify-between text-xl font-bold tracking-tight transition-colors duration-150 group-hover:text-amber-500">
-                    <span>{project.title}</span>
-                    <ArrowUpRight
-                      className="h-4 w-4 opacity-50 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
-                      aria-hidden="true"
-                    />
-                  </h3>
-
-                  <p className="mt-1 font-mono text-xs text-zinc-500">
-                    {project.subtitle}
-                  </p>
-
-                  <p
-                    className={`mt-3 text-sm leading-relaxed ${
-                      darkMode ? 'text-zinc-400' : 'text-zinc-600'
-                    }`}
-                  >
-                    {project.summary}
-                  </p>
-                </div>
-
-                <div className="mt-6 border-t border-zinc-800/40 pt-4">
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.stack.map((tech) => (
+                <TiltCard
+                  darkMode={darkMode}
+                  maxTilt={7}
+                  onClick={() => setActiveProject(project)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setActiveProject(project);
+                    }
+                  }}
+                  tabIndex={0}
+                  role="button"
+                  className={`pressable group rounded-xl border p-6 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-500 ${
+                    darkMode
+                      ? 'border-zinc-800 bg-zinc-900/60 hover:border-amber-500/50 hover:bg-zinc-900'
+                      : 'border-zinc-200 bg-white hover:border-amber-500 hover:shadow-md'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-amber-500">
+                        <FolderGit2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        {project.category}
+                      </span>
                       <span
-                        key={tech}
-                        className={`rounded border px-2 py-0.5 font-mono text-[11px] ${
+                        className={`rounded px-2 py-0.5 font-mono text-[10px] ${
                           darkMode
-                            ? 'border-zinc-800 bg-zinc-950 text-zinc-300'
-                            : 'border-zinc-200 bg-zinc-50 text-zinc-700'
+                            ? 'bg-zinc-800 text-zinc-300'
+                            : 'bg-zinc-100 text-zinc-700'
                         }`}
                       >
-                        {tech}
+                        {project.year}
                       </span>
-                    ))}
+                    </div>
+
+                    <h3 className="mt-4 flex items-center justify-between text-xl font-bold tracking-tight transition-colors duration-150 group-hover:text-amber-500">
+                      <span>{project.title}</span>
+                      <ArrowUpRight
+                        className="h-4 w-4 opacity-50 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+                        aria-hidden="true"
+                      />
+                    </h3>
+
+                    <p className="mt-1 font-mono text-xs text-zinc-500">
+                      {project.subtitle}
+                    </p>
+
+                    <p
+                      className={`mt-3 text-sm leading-relaxed ${
+                        darkMode ? 'text-zinc-400' : 'text-zinc-600'
+                      }`}
+                    >
+                      {project.summary}
+                    </p>
                   </div>
-                </div>
-              </motion.article>
+
+                  <div className="mt-6 border-t border-zinc-800/40 pt-4">
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className={`rounded border px-2 py-0.5 font-mono text-[11px] ${
+                            darkMode
+                              ? 'border-zinc-800 bg-zinc-950 text-zinc-300'
+                              : 'border-zinc-200 bg-zinc-50 text-zinc-700'
+                          }`}
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </TiltCard>
+              </motion.div>
             ))}
           </AnimatePresence>
         </motion.div>

@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Cpu, Workflow, Layers } from 'lucide-react';
+import TiltCard from './TiltCard';
 import { PILLARS } from '../data/portfolioData';
 
 const ICONS = {
@@ -53,7 +54,7 @@ export default function AboutPillars({ darkMode }) {
           {PILLARS.map((pillar, idx) => {
             const Icon = ICONS[pillar.id] || Workflow;
             return (
-              <motion.article
+              <motion.div
                 key={pillar.id}
                 initial={{ opacity: 0, y: 18, scale: 0.97 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -63,47 +64,54 @@ export default function AboutPillars({ darkMode }) {
                   delay: CARD_DELAYS[idx] ?? 0.14,
                   ease: EASE_OUT,
                 }}
-                className={`group rounded-xl border p-6 transition-colors duration-200 ${
-                  darkMode
-                    ? 'border-zinc-800 bg-zinc-900/50 hover:border-amber-500/40'
-                    : 'border-zinc-200 bg-white hover:border-amber-500/60'
-                }`}
               >
-                <div className="flex items-center justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-500">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span className="font-mono text-xs text-zinc-500">
-                    [{pillar.code}]
-                  </span>
-                </div>
-
-                <h3 className="mt-5 text-lg font-bold tracking-tight">
-                  {pillar.title}
-                </h3>
-
-                <p
-                  className={`mt-2.5 text-sm leading-relaxed ${
-                    darkMode ? 'text-zinc-400' : 'text-zinc-600'
+                <TiltCard
+                  darkMode={darkMode}
+                  maxTilt={6}
+                  className={`group rounded-xl border p-6 transition-colors duration-200 ${
+                    darkMode
+                      ? 'border-zinc-800 bg-zinc-900/50 hover:border-amber-500/40'
+                      : 'border-zinc-200 bg-white hover:border-amber-500/60'
                   }`}
                 >
-                  {pillar.description}
-                </p>
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-500">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="font-mono text-xs text-zinc-500">
+                        [{pillar.code}]
+                      </span>
+                    </div>
 
-                <ul className="mt-5 space-y-1.5 border-t border-zinc-800/40 pt-4">
-                  {pillar.highlights.map((item) => (
-                    <li
-                      key={item}
-                      className={`flex items-center gap-2 font-mono text-xs ${
-                        darkMode ? 'text-zinc-300' : 'text-zinc-700'
+                    <h3 className="mt-5 text-lg font-bold tracking-tight">
+                      {pillar.title}
+                    </h3>
+
+                    <p
+                      className={`mt-2.5 text-sm leading-relaxed ${
+                        darkMode ? 'text-zinc-400' : 'text-zinc-600'
                       }`}
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.article>
+                      {pillar.description}
+                    </p>
+                  </div>
+
+                  <ul className="mt-5 space-y-1.5 border-t border-zinc-800/40 pt-4">
+                    {pillar.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className={`flex items-center gap-2 font-mono text-xs ${
+                          darkMode ? 'text-zinc-300' : 'text-zinc-700'
+                        }`}
+                      >
+                        <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </TiltCard>
+              </motion.div>
             );
           })}
         </div>

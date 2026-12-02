@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight, MapPin, Copy, Check, AudioWaveform } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
+import TiltCard from './TiltCard';
 import { PROFILE } from '../data/portfolioData';
 
 const EASE_OUT = [0.23, 1, 0.32, 1];
@@ -189,8 +190,10 @@ export default function Hero({ darkMode }) {
           transition={{ duration: 0.55, delay: 0.14, ease: EASE_OUT }}
           className="lg:col-span-5"
         >
-          <div
-            className={`rounded-xl border p-5 shadow-2xl ${
+          <TiltCard
+            darkMode={darkMode}
+            maxTilt={5}
+            className={`group rounded-xl border p-5 shadow-2xl ${
               darkMode
                 ? 'border-zinc-800 bg-zinc-900/90'
                 : 'border-zinc-300 bg-white/95'
@@ -284,7 +287,7 @@ export default function Hero({ darkMode }) {
                 </div>
               ))}
             </div>
-          </div>
+          </TiltCard>
         </motion.div>
       </motion.div>
     </section>
